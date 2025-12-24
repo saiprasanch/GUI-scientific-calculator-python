@@ -9,8 +9,7 @@ def clear():
 
 def calculate():
     try:
-        expression = entry.get()
-        result = eval(expression)
+        result = eval(entry.get())
         clear()
         entry.insert(tk.END, result)
     except:
@@ -18,24 +17,24 @@ def calculate():
         entry.insert(tk.END, "Error")
 
 def sin():
-    value = math.sin(math.radians(float(entry.get())))
+    result = math.sin(math.radians(float(entry.get())))
     clear()
-    entry.insert(tk.END, value)
+    entry.insert(tk.END, result)
 
 def cos():
-    value = math.cos(math.radians(float(entry.get())))
+    result = math.cos(math.radians(float(entry.get())))
     clear()
-    entry.insert(tk.END, value)
+    entry.insert(tk.END, result)
 
 def tan():
-    value = math.tan(math.radians(float(entry.get())))
+    result = math.tan(math.radians(float(entry.get())))
     clear()
-    entry.insert(tk.END, value)
+    entry.insert(tk.END, result)
 
 def sqrt():
-    value = math.sqrt(float(entry.get()))
+    result = math.sqrt(float(entry.get()))
     clear()
-    entry.insert(tk.END, value)
+    entry.insert(tk.END, result)
 
 root = tk.Tk()
 root.title("Scientific Calculator")
@@ -44,15 +43,15 @@ root.geometry("360x450")
 entry = tk.Entry(root, font=("Arial", 18), justify="right")
 entry.pack(fill=tk.BOTH, padx=10, pady=10)
 
+frame = tk.Frame(root)
+frame.pack()
+
 buttons = [
     "7","8","9","/",
     "4","5","6","*",
     "1","2","3","-",
-    "0",".","+","=",
+    "0",".","+","="
 ]
-
-frame = tk.Frame(root)
-frame.pack()
 
 row = col = 0
 for b in buttons:
